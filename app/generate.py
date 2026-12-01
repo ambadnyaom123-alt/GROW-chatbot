@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os
 import time
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
@@ -11,7 +10,7 @@ from typing import Any
 
 from app import guardrails
 from app import retrieve as retrieval
-from app.config import load_config
+from app.config import get_secret, load_config
 from app.core.logging import answer_log_path, append_jsonl, generation_log_path
 from app.guardrails import Decision
 
@@ -63,7 +62,7 @@ def call_llm(system_prompt: str, user_prompt: str, bundle: dict[str, Any]) -> st
     if provider != "groq":
         raise RuntimeError(f"Unsupported LLM provider: {provider}")
 
-    api_key = os.getenv("GROQ_API_KEY")
+    api_key = get_secret("GROQ_API_KEY")
     if not api_key:
         raise RuntimeError("GROQ_API_KEY is not set")
 

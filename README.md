@@ -74,6 +74,25 @@ streamlit run app/main.py
 
 `streamlit run app/main.py` opens the chat with the welcome line, three example questions, and the persistent `Facts-only. No investment advice.` note. The **Stage data** expander exposes seven tabs: Scraped Pages, Loaded Documents, Chunks, Embeddings, Vector DB, Retrieval, and Answer. The Stage Viewer shows artifact status, a sample embedding vector, Chroma sample IDs/metadata, retrieval scores, and generation metadata; it never renders secrets or raw PII-bearing queries.
 
+## Deploy to Streamlit Cloud
+
+This app uses Streamlit websockets, so deploy it with Streamlit Cloud rather than Vercel serverless functions.
+
+1. Push this repo to GitHub (branch `main`).
+2. Go to https://share.streamlit.io/ and choose **New app**.
+3. Set:
+   - Repository: `ambadnyaom123-alt/GROW-chatbot`
+   - Branch: `main`
+   - Main file path: `app/main.py`
+   - Python version: `3.11`
+4. Open **Advanced settings** and add this secret:
+
+```toml
+GROQ_API_KEY = "gsk_your_actual_groq_key"
+```
+
+5. Click **Deploy**. Without a valid `GROQ_API_KEY`, routed refusals and the statement example work, but factual questions return `SERVICE_ERROR`.
+
 ## Scope
 
 - **Ingested sources:** exactly the five URLs in `config/sources.yaml`.

@@ -17,6 +17,20 @@ from dotenv import load_dotenv
 ROOT_DIR = Path(__file__).resolve().parents[1]
 
 
+def get_secret(name: str) -> str | None:
+    """Read a secret from the environment or Streamlit Cloud secrets."""
+    value = os.getenv(name)
+    if value:
+        return value
+    try:
+        import streamlit as st
+
+        value = st.secrets.get(name)
+    except Exception:
+        return None
+    return str(value) if value is not None else None
+
+
 def _load_yaml(relative_path: str) -> dict[str, Any]:
     path = ROOT_DIR / relative_path
     if not path.exists():
@@ -65,7 +79,7 @@ def load_config() -> dict[str, Any]:
         "reference_links": reference_links,
         "root_dir": ROOT_DIR,
         "provider_key_present": bool(
-            os.getenv(config.get("llm", {}).get("provider", "groq").upper() + "_API_KEY")
+            get_secret(config.get("llm", {}).get("provider", "groq").upper() + "_API_KEY")
         ),
     }
 
