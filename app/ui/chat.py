@@ -6,7 +6,10 @@ tested with a lightweight fake ``st`` object.
 
 from __future__ import annotations
 
+import json
 from typing import Any, Callable
+
+from app import guardrails
 
 WELCOME_LINE = "Hi — I answer facts about HDFC mutual fund schemes from official public pages."
 NOTE = "Facts-only. No investment advice."
@@ -17,47 +20,174 @@ EXAMPLES = [
     "How do I download a capital-gains statement?",
 ]
 
+FOLLOW_UPS = [
+    "What is the expense ratio of HDFC Mid Cap Fund Direct Growth?",
+    "What is the expense ratio of HDFC Equity Fund Direct Growth?",
+    "How do I download a capital-gains statement?",
+    "Should I buy HDFC Mid Cap Fund now?",
+]
+
+ROUTE_LABELS = {
+    "ANSWER": "Grounded answer",
+    "REFUSE_ADVICE": "Advice refused",
+    "REFUSE_RETURNS": "Returns refused",
+    "REFUSE_PII": "PII refused",
+    "REFUSE_VALIDATION": "Question needs detail",
+    "REFUSE_NO_EVIDENCE": "Not in listed sources",
+    "SERVICE_ERROR": "Service unavailable",
+}
+
+HISTORY_LIMIT = 8
+
 AskFn = Callable[[str], dict[str, Any]]
 
 
+def _safe_text(value: Any) -> str:
+    return guardrails.redact_pii(str(value))
+
+
+def _citation(result: dict[str, Any]) -> str | None:
+    return (
+        result.get("citation")
+        or result.get("citation_url")
+        or result.get("source_url")
+    )
+
+
+def _route_label(route: str) -> str:
+    return ROUTE_LABELS.get(route, route or "Unknown route")
+
+
+def _transcript(messages: list[dict[str, Any]]) -> str:
+    lines: list[str] = []
+    for item in messages:
+        result = item["result"]
+        lines.append(
+            json.dumps(
+                {
+                    "question": _safe_text(item["question"]),
+                    "route": result.get("route", ""),
+                    "answer": _safe_text(result.get("answer", "")),
+                    "source": _citation(result),
+                },
+                ensure_ascii=False,
+            )
+        )
+    return "\n".join(lines)
+
+
+def _render_answer_card(st: Any, result: dict[str, Any], index: int) -> None:
+    """Render one answer with details, feedback, and privacy-safe metadata."""
+    route = str(result.get("route", ""))
+    chunks = result.get("chunks") or []
+
+    st.markdown(f"**{_route_label(route)}**")
+    st.write(result.get("answer", ""))
+    st.caption(f"Route: {route}")
+    if chunks:
+        st.caption(
+            f"Retrieved {len(chunks)} grounded chunks. Open Stage data for details."
+        )
+
+    detail_key = f"details::{index}"
+    if st.button(
+        "Hide details" if st.session_state.get(detail_key) else "Why this answer?",
+        key=detail_key,
+    ):
+        st.session_state[detail_key] = not bool(st.session_state.get(detail_key))
+
+    if st.session_state.get(detail_key):
+        st.json(
+            {
+                "route": route,
+                "provider": result.get("provider", ""),
+                "model": result.get("model", ""),
+                "prompt_version": result.get("prompt_version", ""),
+                "latency_ms": result.get("latency_ms", 0),
+                "validation": result.get("validation", {}),
+                "chunks": [
+                    {
+                        "chunk_id": chunk.get("chunk_id"),
+                        "score": chunk.get("score"),
+                        "source_url": chunk.get("source_url"),
+                        "section_path": chunk.get("section_path"),
+                    }
+                    for chunk in chunks
+                ],
+            }
+        )
+
+    feedback_key = f"feedback::{index}"
+    if st.button("Helpful", key=f"helpful::{index}"):
+        st.session_state[feedback_key] = "helpful"
+    if st.button("Not helpful", key=f"not_helpful::{index}"):
+        st.session_state[feedback_key] = "not helpful"
+    if st.session_state.get(feedback_key):
+        st.caption(f"Thanks — marked as {st.session_state[feedback_key]} for this session.")
+
+
 def render_chat(st: Any, ask: AskFn | None = None) -> dict[str, Any] | None:
-    """Render the chat header, examples, input, and latest answer."""
+    """Render the interactive chat header, examples, input, and answer history."""
     if ask is None:
         from app.generate import handle_question as ask
 
+    st.markdown("## 📘 Groww Mutual Fund FAQ")
     st.write(WELCOME_LINE)
     st.caption(NOTE)
 
-    st.write("Try an example:")
-    for example in EXAMPLES:
-        if st.button(example, key=f"example::{example}"):
-            st.session_state["pending_question"] = example
+    if "messages" not in st.session_state:
+        st.session_state["messages"] = []
 
-    question = st.chat_input(CHAT_INPUT_LABEL) or st.session_state.pop(
-        "pending_question", None
-    )
+    pending: str | None = None
+    clear_requested = False
+
+    intro_col, action_col = st.columns([4, 1])
+    with intro_col:
+        st.write("Try an example:")
+        for example in EXAMPLES:
+            if st.button(example, key=f"example::{example}"):
+                pending = example
+    with action_col:
+        st.markdown("**Chat tools**")
+        if st.button("Clear chat", key="clear_chat"):
+            clear_requested = True
+        transcript = _transcript(st.session_state["messages"])
+        st.download_button(
+            "Download transcript",
+            data=transcript or "(no messages yet)\n",
+            file_name="groww_faq_transcript.jsonl",
+            mime="application/x-ndjson",
+        )
+
+    for follow_up in FOLLOW_UPS:
+        if st.button(follow_up, key=f"follow_up::{follow_up}"):
+            pending = follow_up
+
+    with st.expander("What can I ask?"):
+        st.write(
+            "Ask for factual scheme details that appear in the five approved Groww pages, "
+            "such as expense ratio, exit load, or a help-centre procedure. Advice, returns "
+            "comparisons, predictions, and personal account questions are refused by design."
+        )
+
+    question = st.chat_input(CHAT_INPUT_LABEL) or pending
+
+    if clear_requested:
+        st.session_state["messages"] = []
+        st.session_state.pop("last_result", None)
+        st.caption("Chat cleared.")
 
     if question:
         with st.spinner("Checking sources..."):
             result = ask(question)
+        st.session_state["messages"].append({"question": question, "result": result})
+        st.session_state["messages"] = st.session_state["messages"][-HISTORY_LIMIT:]
         st.session_state["last_result"] = result
 
-        st.markdown("**Answer**")
-        st.write(result.get("answer", ""))
-        st.caption(f"Route: {result.get('route', '')}")
-        citation = (
-            result.get("citation")
-            or result.get("citation_url")
-            or result.get("source_url")
-        )
-        if citation:
-            st.caption(f"Citation: {citation}")
+    for index, item in enumerate(st.session_state["messages"]):
+        with st.chat_message("user"):
+            st.write(_safe_text(item["question"]))
+        with st.chat_message("assistant"):
+            _render_answer_card(st, item["result"], index)
 
-    last_result = st.session_state.get("last_result")
-    if last_result and last_result.get("chunks"):
-        st.caption(
-            f"Retrieved {len(last_result['chunks'])} grounded chunks. "
-            "Open Stage data for details."
-        )
-
-    return last_result
+    return st.session_state.get("last_result")

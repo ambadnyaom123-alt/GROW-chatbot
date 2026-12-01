@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+import pytest
 
 from app import main as app_main
 from app.ui import chat, stage_viewer
@@ -72,7 +73,7 @@ class FakeSt:
     def caption(self, value: Any) -> None:
         self._record("caption", value)
 
-    def markdown(self, value: Any) -> None:
+    def markdown(self, value: Any, unsafe_allow_html: bool | None = None) -> None:
         self._record("markdown", value)
 
     def code(self, value: Any, language: str | None = None) -> None:
@@ -88,6 +89,25 @@ class FakeSt:
     def chat_input(self, label: str) -> str | None:
         self._record("chat_input", label)
         return self._question
+
+    def columns(self, spec: Any, gap: str | None = None) -> list[FakeContext]:
+        self._record("columns", spec)
+        count = len(spec) if isinstance(spec, (list, tuple)) else int(spec)
+        return [FakeContext(self, "column", f"column::{index}") for index in range(count)]
+
+    def chat_message(self, role: str) -> FakeContext:
+        self._record("chat_message", role)
+        return FakeContext(self, "chat_message", role)
+
+    def download_button(
+        self,
+        label: str,
+        data: Any = None,
+        file_name: str | None = None,
+        mime: str | None = None,
+    ) -> bool:
+        self._record("download_button", {"label": label, "data": data})
+        return False
 
     def spinner(self, label: str) -> FakeContext:
         return FakeContext(self, "spinner", label)
@@ -272,6 +292,52 @@ def test_render_chat_shows_required_elements_and_answer() -> None:
     assert st.session_state["last_result"] == result
 
 
+def test_render_chat_details_feedback_and_redaction() -> None:
+    result = {
+        "route": "ANSWER",
+        "answer": "The expense ratio is 0.99%.\n\nLast updated from sources: 2026-11-20\nSource: https://groww.in/help",
+        "citation": "https://groww.in/help",
+        "provider": "groq",
+        "model": "qwen/qwen3.8-27b",
+        "latency_ms": 42,
+        "chunks": [{"chunk_id": "chunk-1", "score": 0.9}],
+        "validation": {"valid": True},
+    }
+    st = FakeSt(
+        question="My PAN is ABCDE1234F",
+        buttons={"details::0": True, "not_helpful::0": True},
+    )
+
+    chat.render_chat(st, ask=lambda question: result)
+    blob = st.rendered_text() + "\n" + st.json_payloads()
+
+    assert "ABCDE1234F" not in blob
+    assert "[REDACTED]" in blob
+    assert "qwen/qwen3.8-27b" in blob
+    assert "Thanks — marked as not helpful for this session." in blob
+    assert any(kind == "chat_message" for kind, _, _ in st.calls)
+
+
+def test_render_chat_clear_chat_button_empties_history() -> None:
+    st = FakeSt(buttons={"clear_chat": True})
+    st.session_state["messages"] = [{"question": "Old question", "result": {"route": "ANSWER"}}]
+
+    chat.render_chat(st, ask=lambda question: pytest.fail("no question expected"))
+
+    assert st.session_state["messages"] == []
+    assert "Chat cleared." in st.rendered_text()
+
+
+def test_render_chat_follow_up_button_sends_question() -> None:
+    asked: list[str] = []
+    follow_up = chat.FOLLOW_UPS[0]
+    st = FakeSt(buttons={f"follow_up::{follow_up}": True})
+
+    chat.render_chat(st, ask=lambda question: asked.append(question) or {"route": "ANSWER"})
+
+    assert asked == [follow_up]
+
+
 def test_render_stage_viewer_has_all_tabs_and_visible_artifacts(monkeypatch, tmp_path: Path) -> None:
     _seed_artifacts(tmp_path)
     monkeypatch.setattr(stage_viewer, "resolve_path", lambda rel: tmp_path / rel)
@@ -333,6 +399,7 @@ def test_stage_viewer_hides_secrets_and_raw_pii(monkeypatch, tmp_path: Path) -> 
 def test_main_wires_chat_and_stage_viewer(monkeypatch) -> None:
     fake_streamlit = types.SimpleNamespace(
         set_page_config=lambda **kwargs: None,
+        markdown=lambda value, unsafe_allow_html=None: None,
         expander=lambda label: FakeContext(FakeSt(), "expander", label),
     )
     monkeypatch.setitem(sys.modules, "streamlit", fake_streamlit)
