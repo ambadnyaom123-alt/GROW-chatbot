@@ -1,0 +1,21 @@
+{
+  "phase": 6,
+  "backend": "chroma",
+  "collection": "groww_mf_faq",
+  "persist_dir": "data/vector",
+  "vector_count": 159,
+  "chunk_count": 159,
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_fingerprint": "9beacc3557a08cc1e33f9dab52f6a9ed6fb626f8f7621cfa3520f3b02bbd90a0",
+  "smoke_query": {
+    "query": "What is the expense ratio of HDFC Large Cap Fund Direct Growth?",
+    "top_chunk_id": "hdfc-large-cap::expense_ratio::011",
+    "distance": 0.15186750888824463,
+    "cosine_similarity": 0.8481324911117554,
+    "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+    "scheme_id": "hdfc-large-cap",
+    "section_path": "Expense ratio",
+    "document_preview": "HDFC Large Cap Fund Direct Growth - NAV, Mutual Fund Performance & Portfolio — Expense ratio\nA fee payable to a mutual fund house for managing your mutual fund investments. It is the total percentage of a company's fund assets used for admi"
+  },
+  "created_at": "2026-11-20T10:46:37.936868+00:00"
+}

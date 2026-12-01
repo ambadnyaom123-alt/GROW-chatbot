@@ -1,0 +1,26 @@
+# Phase 1 base dependencies
+pyyaml>=6.0
+python-dotenv>=1.0
+typer>=0.12
+pytest>=8.0
+
+# Phase 2+ dependencies (installed now so setup is one step)
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.1
+playwright>=1.40
+
+# Phase 3-5 dependencies
+numpy>=1.26
+sentence-transformers>=3.0
+chromadb>=0.5
+
+# Phase 6-7 dependencies
+streamlit>=1.30
+groq>=0.10
+
+# Optional provider adapters (uncomment when needed)
+# google-generativeai>=0.7
+# openai>=1.30
+# anthropic>=0.30
+# mistralai>=0.4

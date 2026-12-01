@@ -1,0 +1,17 @@
+{
+  "phase": 4,
+  "strategy": "section_table_v1",
+  "target_chars": 1000,
+  "max_chars": 1200,
+  "overlap_chars": 150,
+  "chunk_count": 159,
+  "section_count": 76,
+  "fallback_section_count": 1,
+  "per_page": {
+    "hdfc-amc": 27,
+    "hdfc-large-cap": 32,
+    "hdfc-flexi-cap": 34,
+    "hdfc-elss": 32,
+    "hdfc-mid-cap": 34
+  }
+}

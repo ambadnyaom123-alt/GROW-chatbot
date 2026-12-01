@@ -1,0 +1,42 @@
+﻿{
+    "phase":  2,
+    "fetched_page_count":  5,
+    "followed_links_total":  0,
+    "pages":  [
+                  {
+                      "page_id":  "hdfc-amc",
+                      "source_url":  "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+                      "fetched_at":  "2026-11-20T09:57:23.0639705Z",
+                      "sha256":  "9c1cbc91990c6fe66da19816b5ec2d2eda76f25c5bd575c4801f671a1c52eb30",
+                      "render_mode":  "webfetch"
+                  },
+                  {
+                      "page_id":  "hdfc-large-cap",
+                      "source_url":  "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+                      "fetched_at":  "2026-11-20T09:57:23.0639705Z",
+                      "sha256":  "4f6652327667f16b7891b55ff34552f89fd8673d65ba20411f4d8edb2770db8d",
+                      "render_mode":  "webfetch"
+                  },
+                  {
+                      "page_id":  "hdfc-flexi-cap",
+                      "source_url":  "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+                      "fetched_at":  "2026-11-20T09:57:23.0639705Z",
+                      "sha256":  "393355e18707b7422557b17116dda8507d11377835e3cba9d47929c6333c573a",
+                      "render_mode":  "webfetch"
+                  },
+                  {
+                      "page_id":  "hdfc-elss",
+                      "source_url":  "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+                      "fetched_at":  "2026-11-20T09:57:23.0639705Z",
+                      "sha256":  "93c197d7cb8385cf88ef39dcbf77a9675fe2e281685a5cddd03c0dc2cf6e3cd4",
+                      "render_mode":  "webfetch"
+                  },
+                  {
+                      "page_id":  "hdfc-mid-cap",
+                      "source_url":  "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+                      "fetched_at":  "2026-11-20T09:57:23.0639705Z",
+                      "sha256":  "b38a423101bc1d5975045fa4b07ee6633fc697d4dad721fcde9d46f42e5ff48e",
+                      "render_mode":  "webfetch"
+                  }
+              ]
+}

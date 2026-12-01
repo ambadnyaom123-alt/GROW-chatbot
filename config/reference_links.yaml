@@ -1,0 +1,19 @@
+# Curated official public links for refusals and factsheet pointers.
+# These are NEVER ingested into the vector DB and NEVER affect retrieval.
+# Confirm each URL before the final demo.
+
+links:
+  - topic: investor_education
+    url: https://www.sebi.gov.in/investor-education.html
+    official_domain: sebi.gov.in
+    used_for: advice_refusal
+
+  - topic: mutual_fund_basics
+    url: https://www.amfiindia.com/
+    official_domain: amfiindia.com
+    used_for: returns_refusal, factsheet_pointer
+
+  - topic: groww_help
+    url: https://groww.in/help
+    official_domain: groww.in
+    used_for: statement_download

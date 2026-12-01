@@ -1,0 +1,16 @@
+pages:
+  - id: hdfc-amc
+    label: AMC overview
+    url: https://groww.in/mutual-funds/amc/hdfc-mutual-funds
+  - id: hdfc-large-cap
+    label: Large Cap
+    url: https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
+  - id: hdfc-flexi-cap
+    label: Flexi Cap
+    url: https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth
+  - id: hdfc-elss
+    label: ELSS Tax Saver
+    url: https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth
+  - id: hdfc-mid-cap
+    label: Mid Cap
+    url: https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth

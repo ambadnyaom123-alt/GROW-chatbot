@@ -1,0 +1,458 @@
+[
+  {
+    "page_id": "hdfc-amc",
+    "section_path": "Full Page",
+    "chunk_count": 27,
+    "fallback": true
+  },
+  {
+    "page_id": "hdfc-large-cap",
+    "section_path": "Full Page",
+    "chunk_count": 3,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-large-cap",
+    "section_path": "Expense ratio",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-large-cap",
+    "section_path": "Return calculator",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-large-cap",
+    "section_path": "Holdings ( 48 )",
+    "chunk_count": 3,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-large-cap",
+    "section_path": "Minimum investments",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-large-cap",
+    "section_path": "Understand terms",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-large-cap",
+    "section_path": "Returns and rankings",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-large-cap",
+    "section_path": "Expense ratio",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-large-cap",
+    "section_path": "Tax",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-large-cap",
+    "section_path": "Exit load",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-large-cap",
+    "section_path": "Stamp duty",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-large-cap",
+    "section_path": "Exit Load",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-large-cap",
+    "section_path": "Exit load",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-large-cap",
+    "section_path": "Tax implication",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-large-cap",
+    "section_path": "Compare similar funds",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-large-cap",
+    "section_path": "Fund management",
+    "chunk_count": 3,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-large-cap",
+    "section_path": "About HDFC Large Cap Fund Direct Growth",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-large-cap",
+    "section_path": "Investment Objective",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-large-cap",
+    "section_path": "Fund house",
+    "chunk_count": 8,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-flexi-cap",
+    "section_path": "Full Page",
+    "chunk_count": 3,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-flexi-cap",
+    "section_path": "Expense ratio",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-flexi-cap",
+    "section_path": "Return calculator",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-flexi-cap",
+    "section_path": "Holdings ( 90 )",
+    "chunk_count": 5,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-flexi-cap",
+    "section_path": "Minimum investments",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-flexi-cap",
+    "section_path": "Understand terms",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-flexi-cap",
+    "section_path": "Returns and rankings",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-flexi-cap",
+    "section_path": "Expense ratio",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-flexi-cap",
+    "section_path": "Tax",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-flexi-cap",
+    "section_path": "Exit load",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-flexi-cap",
+    "section_path": "Stamp duty",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-flexi-cap",
+    "section_path": "Exit Load",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-flexi-cap",
+    "section_path": "Exit load",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-flexi-cap",
+    "section_path": "Tax implication",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-flexi-cap",
+    "section_path": "Compare similar funds",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-flexi-cap",
+    "section_path": "Fund management",
+    "chunk_count": 3,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-flexi-cap",
+    "section_path": "About HDFC Flexi Cap Direct Plan Growth",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-flexi-cap",
+    "section_path": "Investment Objective",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-flexi-cap",
+    "section_path": "Fund house",
+    "chunk_count": 8,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-elss",
+    "section_path": "Full Page",
+    "chunk_count": 3,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-elss",
+    "section_path": "Expense ratio",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-elss",
+    "section_path": "Return calculator",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-elss",
+    "section_path": "Holdings ( 64 )",
+    "chunk_count": 4,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-elss",
+    "section_path": "Minimum investments",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-elss",
+    "section_path": "Understand terms",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-elss",
+    "section_path": "Returns and rankings",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-elss",
+    "section_path": "Expense ratio",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-elss",
+    "section_path": "Tax",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-elss",
+    "section_path": "Exit load",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-elss",
+    "section_path": "Stamp duty",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-elss",
+    "section_path": "Exit Load",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-elss",
+    "section_path": "Exit load",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-elss",
+    "section_path": "Tax implication",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-elss",
+    "section_path": "Fund management",
+    "chunk_count": 3,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-elss",
+    "section_path": "About HDFC ELSS Tax Saver Fund Direct Plan Growth",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-elss",
+    "section_path": "Investment Objective",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-elss",
+    "section_path": "Fund house",
+    "chunk_count": 8,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-mid-cap",
+    "section_path": "Full Page",
+    "chunk_count": 3,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-mid-cap",
+    "section_path": "Expense ratio",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-mid-cap",
+    "section_path": "Return calculator",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-mid-cap",
+    "section_path": "Holdings ( 81 )",
+    "chunk_count": 5,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-mid-cap",
+    "section_path": "Minimum investments",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-mid-cap",
+    "section_path": "Understand terms",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-mid-cap",
+    "section_path": "Returns and rankings",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-mid-cap",
+    "section_path": "Expense ratio",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-mid-cap",
+    "section_path": "Tax",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-mid-cap",
+    "section_path": "Exit load",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-mid-cap",
+    "section_path": "Stamp duty",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-mid-cap",
+    "section_path": "Exit Load",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-mid-cap",
+    "section_path": "Exit load",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-mid-cap",
+    "section_path": "Tax implication",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-mid-cap",
+    "section_path": "Compare similar funds",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-mid-cap",
+    "section_path": "Fund management",
+    "chunk_count": 3,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-mid-cap",
+    "section_path": "About HDFC Mid Cap Fund Direct Growth",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-mid-cap",
+    "section_path": "Investment Objective",
+    "chunk_count": 1,
+    "fallback": false
+  },
+  {
+    "page_id": "hdfc-mid-cap",
+    "section_path": "Fund house",
+    "chunk_count": 8,
+    "fallback": false
+  }
+]
