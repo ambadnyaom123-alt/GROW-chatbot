@@ -283,6 +283,10 @@ def test_render_chat_shows_required_elements_and_answer() -> None:
     text = st.rendered_text()
 
     assert returned == result
+    assert chat.TRUST_BADGE in text
+    assert chat.HEADLINE in text
+    assert "grow-pill--ok" in text
+    assert chat.SUPPORT_TITLE in text
     assert chat.WELCOME_LINE in text
     assert chat.NOTE in text
     assert all(example in text for example in chat.EXAMPLES)
@@ -316,6 +320,21 @@ def test_render_chat_details_feedback_and_redaction() -> None:
     assert "qwen/qwen3.8-27b" in blob
     assert "Thanks — marked as not helpful for this session." in blob
     assert any(kind == "chat_message" for kind, _, _ in st.calls)
+
+
+def test_render_chat_route_badge_escapes_unknown_route() -> None:
+    result = {
+        "route": "<script>alert(1)</script>",
+        "answer": "Facts only.",
+    }
+    st = FakeSt(question="What is the expense ratio?")
+
+    chat.render_chat(st, ask=lambda question: result)
+    blob = st.rendered_text()
+
+    assert "<script>alert(1)</script>" not in blob
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in blob
+    assert "grow-pill--neutral" in blob
 
 
 def test_render_chat_clear_chat_button_empties_history() -> None:

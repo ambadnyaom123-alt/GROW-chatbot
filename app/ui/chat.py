@@ -7,13 +7,21 @@ tested with a lightweight fake ``st`` object.
 from __future__ import annotations
 
 import json
+from html import escape
 from typing import Any, Callable
 
 from app import guardrails
 
+TRUST_BADGE = "Groww Fund Facts · Verified"
+HEADLINE = "Mutual Funds & FAQ Guide"
 WELCOME_LINE = "Hi — I answer facts about HDFC mutual fund schemes from official public pages."
 NOTE = "Facts-only. No investment advice."
 CHAT_INPUT_LABEL = "Ask a factual scheme question..."
+SUPPORT_TITLE = "Still have a factual question?"
+SUPPORT_BODY = (
+    "Ask above for scheme facts from the five approved Groww pages. Advice, returns "
+    "comparisons, and personal account questions are refused by design."
+)
 EXAMPLES = [
     "What is the expense ratio of HDFC Large Cap Fund Direct Growth?",
     "What is the lock-in period for HDFC ELSS Tax Saver Fund Direct Plan Growth?",
@@ -36,6 +44,15 @@ ROUTE_LABELS = {
     "REFUSE_NO_EVIDENCE": "Not in listed sources",
     "SERVICE_ERROR": "Service unavailable",
 }
+ROUTE_BADGE_CLASSES = {
+    "ANSWER": "grow-pill--ok",
+    "REFUSE_ADVICE": "grow-pill--warn",
+    "REFUSE_RETURNS": "grow-pill--warn",
+    "REFUSE_PII": "grow-pill--warn",
+    "REFUSE_VALIDATION": "grow-pill--neutral",
+    "REFUSE_NO_EVIDENCE": "grow-pill--neutral",
+    "SERVICE_ERROR": "grow-pill--warn",
+}
 
 HISTORY_LIMIT = 8
 
@@ -56,6 +73,17 @@ def _citation(result: dict[str, Any]) -> str | None:
 
 def _route_label(route: str) -> str:
     return ROUTE_LABELS.get(route, route or "Unknown route")
+
+
+def _route_badge(route: str) -> str:
+    """Return a static, escaped pill for the route label."""
+    badge_class = ROUTE_BADGE_CLASSES.get(route, "grow-pill--neutral")
+    label = escape(_route_label(route))
+    return (
+        f'<div class="grow-answer-head">'
+        f'<span class="grow-pill {badge_class}">{label}</span>'
+        f"</div>"
+    )
 
 
 def _transcript(messages: list[dict[str, Any]]) -> str:
@@ -81,9 +109,9 @@ def _render_answer_card(st: Any, result: dict[str, Any], index: int) -> None:
     route = str(result.get("route", ""))
     chunks = result.get("chunks") or []
 
-    st.markdown(f"**{_route_label(route)}**")
+    st.markdown(_route_badge(route), unsafe_allow_html=True)
     st.write(result.get("answer", ""))
-    st.caption(f"Route: {route}")
+    st.caption(f"Route: {escape(route)}")
     if chunks:
         st.caption(
             f"Retrieved {len(chunks)} grounded chunks. Open Stage data for details."
@@ -118,9 +146,9 @@ def _render_answer_card(st: Any, result: dict[str, Any], index: int) -> None:
         )
 
     feedback_key = f"feedback::{index}"
-    if st.button("Helpful", key=f"helpful::{index}"):
+    if st.button("👍 Helpful", key=f"helpful::{index}"):
         st.session_state[feedback_key] = "helpful"
-    if st.button("Not helpful", key=f"not_helpful::{index}"):
+    if st.button("👎 Not helpful", key=f"not_helpful::{index}"):
         st.session_state[feedback_key] = "not helpful"
     if st.session_state.get(feedback_key):
         st.caption(f"Thanks — marked as {st.session_state[feedback_key]} for this session.")
@@ -131,7 +159,11 @@ def render_chat(st: Any, ask: AskFn | None = None) -> dict[str, Any] | None:
     if ask is None:
         from app.generate import handle_question as ask
 
-    st.markdown("## 📘 Groww Mutual Fund FAQ")
+    st.markdown(
+        f'<div class="grow-verified">{escape(TRUST_BADGE)}</div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown(f"## {HEADLINE}")
     st.write(WELCOME_LINE)
     st.caption(NOTE)
 
@@ -143,12 +175,12 @@ def render_chat(st: Any, ask: AskFn | None = None) -> dict[str, Any] | None:
 
     intro_col, action_col = st.columns([4, 1])
     with intro_col:
-        st.write("Try an example:")
+        st.markdown('<div class="grow-section-label">Try an example:</div>', unsafe_allow_html=True)
         for example in EXAMPLES:
             if st.button(example, key=f"example::{example}"):
                 pending = example
     with action_col:
-        st.markdown("**Chat tools**")
+        st.markdown('<div class="grow-section-label">Chat tools</div>', unsafe_allow_html=True)
         if st.button("Clear chat", key="clear_chat"):
             clear_requested = True
         transcript = _transcript(st.session_state["messages"])
@@ -189,5 +221,13 @@ def render_chat(st: Any, ask: AskFn | None = None) -> dict[str, Any] | None:
             st.write(_safe_text(item["question"]))
         with st.chat_message("assistant"):
             _render_answer_card(st, item["result"], index)
+
+    st.markdown(
+        '<div class="grow-support">'
+        f'<div class="grow-support-title">{escape(SUPPORT_TITLE)}</div>'
+        f'<div class="grow-support-body">{escape(SUPPORT_BODY)}</div>'
+        "</div>",
+        unsafe_allow_html=True,
+    )
 
     return st.session_state.get("last_result")

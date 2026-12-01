@@ -72,7 +72,7 @@ streamlit run app/main.py
 
 ## UI
 
-`streamlit run app/main.py` opens a wide, interactive chat with the welcome line, three example questions, follow-up prompts, a help expander, and the persistent `Facts-only. No investment advice.` note. Answers appear as chat messages with a route badge, a **Why this answer?** details panel, session-only helpful/not-helpful feedback, a clear-chat action, and a redacted transcript download. The **Stage data** expander exposes seven tabs: Scraped Pages, Loaded Documents, Chunks, Embeddings, Vector DB, Retrieval, and Answer. The Stage Viewer shows artifact status, a sample embedding vector, Chroma sample IDs/metadata, retrieval scores, and generation metadata; it never renders secrets or raw PII-bearing queries.
+`streamlit run app/main.py` opens a Groww-themed, interactive chat built from the reference design system: Plus Jakarta Sans, emerald/mint pills, rounded cards, hairline borders, and micro-shadows. The page includes a verified trust badge, the welcome line, three example chips, follow-up prompts, a help expander, and the persistent `Facts-only. No investment advice.` note. Answers appear as chat messages with a route pill, a **Why this answer?** details panel, session-only thumbs feedback, a clear-chat action, and a redacted transcript download. The **Stage data** expander exposes seven tabs: Scraped Pages, Loaded Documents, Chunks, Embeddings, Vector DB, Retrieval, and Answer. The Stage Viewer shows artifact status, a sample embedding vector, Chroma sample IDs/metadata, retrieval scores, and generation metadata; it never renders secrets or raw PII-bearing queries.
 
 ## Deploy to Streamlit Cloud
 
